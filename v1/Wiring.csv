@@ -1,0 +1,63 @@
+﻿Wire ID,Checked,Branch,From,To,Bench check
+W01,,Main,Pack positive,Main fuse input,"Build the harness with the battery disconnected, cutoff OFF and fuses out. F0 fits near pack positive."
+W02,,Main,Main fuse output,DC master switch input,DC switch S1 after F0.
+W03,,Main,DC master switch output,Four branch fuse inputs,"Feed F1 motor, F2 servo, F3 logic and F4 gateway through insulated distribution."
+W04,,Main,Pack negative,Common negative bus,Motor and logic returns meet here.
+W05,,Motor,Branch fuse 1 output,IBT-2 B+,Full pack voltage on the input only. Verify the fully charged pack voltage. Keep F1 out until the final supervised test.
+W06,,Motor,IBT-2 B-,Common negative bus,Use a dedicated return.
+W07,,Servo,Branch fuse 2 output,XL4015 IN+,Full pack voltage on the input only. Verify the fully charged pack voltage.
+W08,,Servo,XL4015 IN-,Common negative bus,Use a dedicated return.
+W09,,Logic,Branch fuse 3 output,D24V22F5 VIN,Full pack voltage on the input only. Verify the fully charged pack voltage.
+W10,,Logic,D24V22F5 GND,Common negative bus,Use a dedicated return.
+W11,,Gateway,Branch fuse 4 output,D24V50F5 VIN,Full pack voltage on the input only. Verify the fully charged pack voltage.
+W12,,Gateway,D24V50F5 GND,Common negative bus,Use a dedicated return.
+W13,,Logic,D24V22F5 VOUT,ESP32 5V or VIN,Measure isolated outputs first. Verify the actual board takes 5 V here. Disconnect external power and linked signals before USB programming.
+W14,,Logic,ESP32 GND,Logic GND at D24V22F5,
+W15,,Logic,D24V22F5 VOUT,M9N VCC red,4.7 to 5.2 V at the plug
+W16,,Logic,M9N GND black,Logic GND at D24V22F5,
+W17,,Logic,D24V22F5 VOUT,RP1 V2 5V,Plug in the antenna first.
+W18,,Logic,RP1 V2 GND,Logic GND at D24V22F5,
+W19,,Logic,D24V22F5 VOUT,IBT-2 VCC,Logic side. Separate from B+.
+W20,,Logic,IBT-2 GND,Logic GND at D24V22F5,
+W21,,Logic,D24V22F5 VOUT,Buffer U1 pin 14,SN74AHCT125N
+W22,,Logic,Buffer U1 pin 7,Logic GND at D24V22F5,
+W23,,Logic,D24V22F5 EN and PG,Leave open,No connection needed for the default on state.
+W24,,Gateway,D24V50F5 VOUT,Micro-B VBUS at Pi PWR IN,Check polarity on the actual lead. Never tie this to the logic rail.
+W25,,Gateway,D24V50F5 GND,Micro-B GND at Pi PWR IN,Leave the optional shutdown control unconnected. Check full-load drop and temperature.
+W26,,Gateway,HAT pogo contacts,"Pi underside 5 V, GND and USB data pads",Verify spring alignment and USB detection. 2 A max through HAT 5 V spring contact. Keep other USB power inputs empty.
+W27,,LTE,Activated modem SIM,HAT SIM socket,"Power off. Confirm plan, APN and carrier bands."
+W28,,LTE,HAT MAIN,IPEX-4 (MHF4) to SMA female lead + one #21121 whip,N05 + N04. Seat straight with power off. Check length and strain relief. Leave HAT GNSS unused.
+W29,,LTE,HAT AUX,IPEX-4 (MHF4) to SMA female lead + one #21121 whip,N05 + N04. Seat straight with power off. Check length and strain relief. Leave HAT GNSS unused.
+W30,,ELRS,RP1 U.FL,Supplied 65 mm U.FL 2.4 GHz T antenna,Keep clear of metal and separate from Wi-Fi.
+W31,,GPS,M9N TX blue,ESP32 GPIO16 RX2,115200 8N1 Configure actual GPIO mapping in firmware.
+W32,,GPS,ESP32 GPIO17 TX2,M9N RX white,115200 8N1. Check the pin labels on your harness. Configure actual GPIO mapping in firmware.
+W33,,GPS,M9N SCL yellow and SDA green,Insulate individually,Compass lines unused.
+W34,,ELRS,RP1 TX,ESP32 GPIO18 RX1,420000 8N1 CRSF Configure actual GPIO mapping in firmware.
+W35,,ELRS,ESP32 GPIO19 TX1,RP1 RX,CRSF telemetry Configure actual GPIO mapping in firmware.
+W36,,I2C,Pi physical pin 3 SDA GPIO2,ESP32 GPIO21 SDA,"Proposed 3.3 V bus, 100 kHz, target 0x32. Check either end unpowered. No 5 V pull-ups."
+W37,,I2C,Pi physical pin 5 SCL GPIO3,ESP32 GPIO22 SCL,"Proposed 3.3 V bus, 100 kHz, target 0x32. Check either end unpowered. No 5 V pull-ups."
+W38,,I2C,Pi physical pin 9 GND,ESP32 GND,"Proposed 3.3 V bus, 100 kHz, target 0x32. Check either end unpowered. No 5 V pull-ups."
+W39,,Buffer,U1 pin 1,Logic GND,Active-low output enable
+W40,,Buffer,U1 pin 4,Logic GND,Active-low output enable
+W41,,Buffer,U1 pin 10,Logic GND,Active-low output enable
+W42,,Buffer,U1 pin 13,Logic GND,Active-low output enable
+W43,,Buffer,U1 pin 14,U1 pin 7 through 100 nF,Ceramic bypass capacitor close to the chip. Never bridge the supply pins directly.
+W44,,Buffer,ESP32 GPIO25,U1 pin 2,3.3 V input
+W45,,Buffer,U1 pin 2,Logic GND through one 10 kΩ resistor,Use a separate resistor for each input.
+W46,,Buffer,U1 pin 3,IBT-2 RPWM,5 V logic output
+W47,,Buffer,ESP32 GPIO26,U1 pin 5,3.3 V input
+W48,,Buffer,U1 pin 5,Logic GND through one 10 kΩ resistor,Use a separate resistor for each input.
+W49,,Buffer,U1 pin 6,IBT-2 LPWM,5 V logic output
+W50,,Buffer,ESP32 GPIO27,U1 pin 9,3.3 V input
+W51,,Buffer,U1 pin 9,Logic GND through one 10 kΩ resistor,Use a separate resistor for each input.
+W52,,Buffer,U1 pin 8,IBT-2 R_EN,First leg of the same 5 V logic output. No jumper to supply.
+W53,,Buffer,U1 pin 8,IBT-2 L_EN,Second leg from pin 8. Both enables must go LOW for disable.
+W54,,Buffer,ESP32 GPIO33,U1 pin 12,3.3 V input
+W55,,Buffer,U1 pin 12,Logic GND through one 10 kΩ resistor,Use a separate resistor for each input.
+W56,,Buffer,U1 pin 11,Steering servo signal,5 V logic output. Check servo signal rating.
+W57,,Servo,XL4015 OUT+,Servo supply +,Check servo datasheet. Set and measure the output with the servo unplugged. Power off again to connect.
+W58,,Servo,XL4015 OUT-,Servo ground,Common reference with logic GND
+W59,,Motor,IBT-2 R_IS and L_IS,Leave open,No current-sense leads to ESP32.
+W60,,Motor,IBT-2 M+,775 terminal A,"Connect motor last, with supply unplugged and propeller removed."
+W61,,Motor,IBT-2 M-,775 terminal B,Twist the motor pair. Confirm rotation at low power with the motor secured.
+W62,,Motor,775 terminal A,775 terminal B through 100 nF,Use a nonpolar ceramic capacitor. Keep the leads short.

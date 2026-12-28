@@ -1,0 +1,9 @@
+﻿External CAD file,Format,Bytes,SHA256
+USV-V3-Electronics.f3d,F3D,11774202,2e835ef4549badb28dfce7d250c2f81fa36a8b4fd0c6cb355fc55552a9caca4a
+04-Left-electronics.step,STEP,7057022,5eb38a08c97f52ffa78db5db46ed3b155ed5ebf80871182c24618b21311c91a2
+05-Right-electronics.step,STEP,1008024,c594284b76cd539166f6454da2bd521c6cfa79e907d1f95bb2c1be373297bbd6
+04-Spacer-check-height-x4.stl,STL,49184,d478a50ef3e574223bead30dad7ad79ea9a93092cd13be848a6002ec726d9d3f
+04-Upper-tray.stl,STL,272484,c10f2b674a888c11bd4bde51e07fd5ebb6abc2502ffc085ba0797932ff0581f4
+05-Battery-stop-x2.stl,STL,3884,3ac3bfc386f1c1e8dc696457c96bb7d4bfff1683447ba1ef05ff8e67851c961f
+05-Controller-tray.stl,STL,170884,389784cd0b1933a2a20806fe567513c4f401ac3d1c31d011a936e8c70ee6bcb6
+05-RP1-keeper.stl,STL,28684,1a8bf4e991971a5dc3d9b54c6bdd793006bf4e7b32b58da500013e0e2cbf6850
