@@ -1,0 +1,60 @@
+﻿Wire ID,Checked,Branch,From,To,Bench check
+W01,,Main,Pack positive,Main fuse input,"Build the harness with the battery disconnected, cutoff OFF and fuses out. F0 fits near pack positive."
+W02,,Main,Main fuse output,DC master switch input,DC switch S1 after F0.
+W03,,Main,DC master switch output,Four branch fuse inputs,"Feed F1 motor, F2 servo, F3 logic and F4 gateway through insulated distribution."
+W04,,Main,Pack negative,Common negative bus,Motor and logic returns meet here.
+W05,,Motor,Branch fuse 1 output,IBT-2 B+,Full pack voltage on the input only. Verify the fully charged pack voltage. Keep F1 out until the final supervised test.
+W06,,Motor,IBT-2 B-,Common negative bus,Use a dedicated return.
+W07,,Servo,Branch fuse 2 output,F2 Pololu VIN,Full pack voltage on the input only. Verify the fully charged pack voltage.
+W08,,Servo,F2 Pololu GND,Common negative bus,Use a dedicated return.
+W09,,Logic,Branch fuse 3 output,F3 Pololu VIN,Full pack voltage on the input only. Verify the fully charged pack voltage.
+W10,,Logic,F3 Pololu GND,Common negative bus,Use a dedicated return.
+W11,,Gateway,Branch fuse 4 output,F4 Pololu VIN,Full pack voltage on the input only. Verify the fully charged pack voltage.
+W12,,Gateway,F4 Pololu GND,Common negative bus,Use a dedicated return.
+W13,,Logic,F3 Pololu VOUT,Heltec J2 pin 2 (5V),Check VOUT first. Unplug Heltec from socket before USB programming. Leave LiPo jack empty.
+W14,,Logic,Heltec J2 pin 1 GND,Logic GND at F3 Pololu,
+W15,,Logic,F3 Pololu VOUT,M9N VCC red,4.7 to 5.2 V at the plug
+W16,,Logic,M9N GND black,Logic GND at F3 Pololu,
+W17,,Logic,F3 Pololu VOUT,IBT-2 VCC,Logic side. Separate from B+.
+W18,,Logic,IBT-2 GND,Logic GND at F3 Pololu,
+W19,,Logic,F3 Pololu VOUT,Buffer U1 pin 14,SN74AHCT125N
+W20,,Logic,Buffer U1 pin 7,Logic GND at F3 Pololu,
+W21,,Logic,"F2, F3 and F4 Pololu ENABLE pins",Leave each open,Do not connect these pins to GPIO. The boards enable by default.
+W22,,Gateway,F4 Pololu VOUT,Micro-B VBUS at Pi PWR IN,Check polarity on the actual lead. Never tie this to the logic rail.
+W23,,Gateway,F4 Pololu GND,Micro-B GND at Pi PWR IN,Leave the optional shutdown control unconnected. Check full-load drop and temperature.
+W24,,Gateway,HAT pogo contacts,"Pi underside 5 V, GND and USB data pads",Verify spring alignment and USB detection. 2 A max through HAT 5 V spring contact. Keep other USB power inputs empty.
+W25,,LTE,Activated modem SIM,HAT SIM socket,"Power off. Confirm plan, APN and carrier bands."
+W26,,LTE,HAT MAIN,IPEX-4 (MHF4) to SMA female lead + one #21121 whip,N05 + N04. Seat straight with power off. Check length and strain relief. Leave HAT GNSS unused.
+W27,,LTE,HAT AUX,IPEX-4 (MHF4) to SMA female lead + one #21121 whip,N05 + N04. Seat straight with power off. Check length and strain relief. Leave HAT GNSS unused.
+W28,,GPS,M9N TX blue,Heltec J2 pin 13 GPIO47 RX,115200 8N1. Confirm 3.3 V UART.
+W29,,GPS,Heltec J2 pin 14 GPIO48 TX,M9N RX white,Optional for configuration. Check logic levels. The bench sketch only listens.
+W30,,GPS,M9N SCL yellow and SDA green,Insulate individually,Compass lines unused.
+W31,,I2C,Pi physical pin 3 SDA GPIO2,Heltec J3 pin 8 GPIO41 SDA,"Proposed 3.3 V bus, 100 kHz, target 0x32. Check either end unpowered. No 5 V pull-ups."
+W32,,I2C,Pi physical pin 5 SCL GPIO3,Heltec J3 pin 7 GPIO42 SCL,"Proposed 3.3 V bus, 100 kHz, target 0x32. Check either end unpowered. No 5 V pull-ups."
+W33,,I2C,Pi physical pin 9 GND,Heltec J3 pin 1 GND,"Proposed 3.3 V bus, 100 kHz, target 0x32. Check either end unpowered. No 5 V pull-ups."
+W34,,Buffer,U1 pin 1,Logic GND,Active-low output enable
+W35,,Buffer,U1 pin 4,Logic GND,Active-low output enable
+W36,,Buffer,U1 pin 10,Logic GND,Active-low output enable
+W37,,Buffer,U1 pin 13,Logic GND,Active-low output enable
+W38,,Buffer,U1 pin 14,U1 pin 7 through 100 nF,Ceramic bypass capacitor close to the chip. Never bridge the supply pins directly.
+W39,,Buffer,Heltec J3 pin 15 GPIO4,U1 pin 2,3.3 V input
+W40,,Buffer,U1 pin 2,Logic GND through one 10 kΩ resistor,Use a separate resistor for each input.
+W41,,Buffer,U1 pin 3,IBT-2 RPWM,5 V logic output
+W42,,Buffer,Heltec J3 pin 16 GPIO5,U1 pin 5,3.3 V input
+W43,,Buffer,U1 pin 5,Logic GND through one 10 kΩ resistor,Use a separate resistor for each input.
+W44,,Buffer,U1 pin 6,IBT-2 LPWM,5 V logic output
+W45,,Buffer,Heltec J3 pin 17 GPIO6,U1 pin 9,3.3 V input
+W46,,Buffer,U1 pin 9,Logic GND through one 10 kΩ resistor,Use a separate resistor for each input.
+W47,,Buffer,U1 pin 8,IBT-2 R_EN,First leg of the same 5 V logic output. No jumper to supply.
+W48,,Buffer,U1 pin 8,IBT-2 L_EN,Second leg from pin 8. Both enables must go LOW for disable.
+W49,,Buffer,Heltec J3 pin 18 GPIO7,U1 pin 12,3.3 V input
+W50,,Buffer,U1 pin 12,Logic GND through one 10 kΩ resistor,Use a separate resistor for each input.
+W51,,Buffer,U1 pin 11,MG90S signal,Confirm signal limit. Leave the servo unplugged for USV_Bench.
+W52,,Servo,F2 Pololu VOUT,MG90S supply +,"Fixed 5 V. Verify actual unit, voltage under load and connector. Power off to connect."
+W53,,Servo,F2 Pololu GND,MG90S ground,Separate return to F2 Pololu GND.
+W54,,Motor,IBT-2 R_IS and L_IS,Leave open,No current-sense leads to Heltec.
+W55,,Motor,IBT-2 M+,775 terminal A,"Leave motor unplugged in the diagnostic. Verify ratings before any powered drive test. Connect motor last, with supply unplugged and propeller removed."
+W56,,Motor,IBT-2 M-,775 terminal B,Leave motor unplugged in the diagnostic. Verify ratings before any powered drive test. Twist the motor pair. Confirm rotation at low power with the motor secured.
+W57,,Motor,775 terminal A,775 terminal B through 100 nF,Use a nonpolar ceramic capacitor. Keep the leads short.
+W58,,LoRa,Heltec IPEX-1,Matched boat antenna,Attach gently with power off. Secure the lead. Verify compliance before any transmission.
+W59,,LoRa,Shore Heltec IPEX-1,Matched shore antenna,Shore board powered separately by USB. No direct ExpressLRS pairing.

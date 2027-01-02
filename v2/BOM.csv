@@ -1,0 +1,48 @@
+﻿ID,Total qty,Action,Model or requirement,What to check,Reference URL
+N01,1,Add,Raspberry Pi Zero 2 W,"Bare 40-hole footprint, 65 × 30 mm. Runs the network service and the 2.4 GHz hotspot.",https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/
+N02,1,Add,Waveshare SIM7600G-H 4G HAT (B) #19485,"65 × 32 mm USB hub version with Zero spring contacts, MAIN, AUX and GNSS. Confirm B suffix, socket type and carrier bands.",https://www.waveshare.net/shop/SIM7600G-H-4G-HAT-B.htm
+N03,1,Select,Hong Kong modem data SIM,"Check SIM size on the B board. Obtain a registered plan that permits LTE modems, its APN and adequate upload allowance. csl/HKT is a candidate only.",https://www.hkcsl.com/en/performance-target-hkt
+N04,2,Fit,Waveshare #21121 LTE whip,"170 mm, 50 Ω, standard SMA inner pin, 698-960 and 1710-2690 MHz. One for MAIN, one for AUX. A bundled GPS antenna cannot replace either one.",https://www.waveshare.com/product/accessories/adapters-cables-antennas/antennas/4g-3g-2g-lpwa-external-antenna.htm
+N05,2,Verify,Waveshare #21120 SMA female to IPEX-4 (MHF4),"B V1/V2 sockets BWIPX-4-001E. Select IPEX4 10 cm per whip if revision and reach match. Measure both routes plus slack. If short, use the same ends on a longer 50 Ω lead.",https://www.waveshare.com/sma-to-ipex-cable.htm
+N06,1,Add,SanDisk High Endurance 32 GB SDSQQNR-032G-GN6IA,microSD for Raspberry Pi OS Lite. Buy through a verified seller.,https://www.sandisk.com/en-gb/products/memory-cards/microsd-cards/sandisk-high-endurance-uhs-i-microsd
+N07,1,Fit,Short micro-USB Type B male power lead,"Goes to Pi PWR IN. Verify actual current rating, polarity and voltage drop under load.",https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/
+C01,1,Fit,"Heltec WiFi LoRa 32 V3.2, high band",ESP32-S3 + SX1262. Check actual V3.2 header map and radio variant. Add one matching shore radio below.,https://resource.heltec.cn/download/WiFi_LoRa_32_V3/datasheet/HTIT-WB32LA_V3.2.pdf
+C02,1,Keep,Holybro Micro M9N #12046,Cased 28 x 34 x 11 mm. Check 4.7 to 5.2 V at JST-GH-6 and 3.3 V logic levels. Compass unused.,https://holybro.com/products/micro-m9n-gps?variant=42981481414845
+U1,1,Add,Texas Instruments SN74AHCT125N,"DIP-14, 5 V supply, TTL-compatible inputs. See the v2 wiring table.",https://www.ti.com/product/SN74AHCT125/part-details/SN74AHCT125N
+U2,1,Make,Isolated-pad FR4 perfboard,"2.54 mm pitch, 8 × 12 pads, 20.32 × 30.48 × 1.6 mm. Isolated holes require soldered links.",https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf#page=4
+U3,4,Add,10 kΩ resistors,"Axial through-hole, 1/8 W or larger. One input pulldown on each of pins 2, 5, 9 and 12.",https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf#page=4
+U4,2,Fit,100 nF ceramic capacitors,"Nonpolar 0.1 µF, code 104, ≥50 V. One at U1 and one at the motor if absent. Verify motor transient rating.",https://www.pololu.com/docs/0j15/9
+P01,1,Keep,"Existing pack, about 18 V at full charge","Owner estimate. Measure before connecting. Confirm chemistry, charger, protection, polarity and current capability. CAD 106 x 34 x 32 mm.",
+P02,1,Keep,IBT-2 dual BTS7960 module,"Existing motor bridge, approximately 50 × 50 mm board with underside heat sink. Match the control header, hole pattern and ratings.",https://mechanics.ju.se/Mechatronics/BTS7960.html
+P05,3,Standardize,Pololu D24V50F5 #2851,"F2 steering, F3 logic, F4 Pi. Separate 5 V outputs. Measure droop and heat. Typical maximum 5 A depends on conditions.",https://www.pololu.com/product/2851
+P06,1,Keep,Existing 775 brushed DC motor,"775 is a frame size. Verify winding, voltage, current under load and stall data before fitting the drive fuse.",
+P07,1,Keep,TowerPro MG90S positional servo,"Experimental only. Confirm exact unit accepts the measured supply and signal. Check horn, speed, torque and peak current safely.",https://towerpro.com.tw/product/mg90s-3/
+F0,1,Size,Main DC fuse and insulated holder,"Close to pack positive. Check full voltage, fault interrupt rating, wire and connector limits.",https://www.bluesea.com/support/articles/95/Choosing_Circuit_Protection
+F1-F4,4,Size,Individual DC branch fuses and holders,"One per feed. Size each separately with its wire, load and startup current. Use insulated distribution.",https://www.bluesea.com/support/articles/95/Choosing_Circuit_Protection
+S1,1,Size,Manual DC battery disconnect,"Accessible master cutoff after F0. Verify rated DC switching voltage, current and protection coordination.",https://www.bluesea.com/support/articles/95/Choosing_Circuit_Protection
+J1,1,Size,Covered positive distribution and negative bus,One distribution set. Allow separate returns to pack negative. A suitable fused block may include these parts.,https://www.bluesea.com/support/articles/95/Choosing_Circuit_Protection
+J2,1,Size,Wire and connector set,"Rated stranded copper, keyed insulated connectors, correctly crimped lugs, short signal wires and heat shrink. Measure runs before cutting.",https://www.bluesea.com/support/articles/95/Choosing_Circuit_Protection
+J3,1,Fit,Splash protection and strain relief set,"Dry cover, sealed entries, cable supports and antenna retention sized to measured routes. Hardware and sealing design are open.",
+H1,12,Fit,M2 × 6 mm button head,"Six for regulators, two for buffer, four for socket card. Check head clearance to adjacent pads.",
+H2,4,Fit,M2 × 18 mm button head,"Through Pi, sleeves and modem into printed posts. Check stack height and thread engagement.",
+H3,3,Fit,M3 × 6 mm button head,IBT-2 only.,
+H4,2,Fit,M3 × 10 mm button head,One per GPS edge clamp.,
+H5,8,Fit,M3 × 12 mm button head,Four for each tray.,
+H6,4,Fit,"Clearance sleeves, nominal 8 mm","Model uses 4.9 mm outside diameter, 2.32 mm bore. Check the actual spring height before printing or ordering.",https://www.waveshare.net/photo/accBoard/SIM7600G-H-4G-HAT-B/SIM7600G-H-4G-HAT-B-details-size.jpg
+T1,1,Print,04 gateway deck,Revised v2 print.,
+T2,1,Print,05 controller deck,Open M9N saddle and four card pillars.,
+T3,2,Print,05 battery stops,Print two copies. Never compress the pack.,
+G3,1,Provide,Wi-Fi laptop and microSD reader,Provision the Pi and run the future operator view. LTE remote operation needs internet on shore.,https://www.raspberrypi.com/software/
+T5,1,Print,04 power carrier,Retains original tapered foot and IBT-2 interface.,
+T6,2,Print,05 M9N edge clamp,Use the same mesh twice. Turn the second one around.,
+T7,1,Reuse,05 battery cradle,Retain both end stops. Check below-cell clearance.,
+H7,4,Verify,Existing base-to-hull retention screws,"Check head, shank and engagement separately on each side. 3.4 mm clearance, 2.5 mm hull pilots, 5 mm blind depth. Do not bottom a screw.",
+C05,1,Make,"FR4 isolated pads, 16 columns by 24 rows","2.54 mm pitch, 40.64 x 60.96 x 1.6 mm. Drill clearance holes and isolate screw heads.",
+C06,2,Fit,1 x 18 straight 2.54 mm female sockets,Assumed 8.5 mm body. Check solder tails.,
+C07,2,Fit,1 x 18 straight 2.54 mm male strips,Under Heltec. Assumed 2.54 mm body. Retain against vibration.,
+G4,1,Provide,Second compatible Heltec V3.2 + USB data lead,Shore endpoint needs its own software and approved radio configuration.,https://resource.heltec.cn/download/WiFi_LoRa_32_V3/datasheet/HTIT-WB32LA_V3.2.pdf
+G5,2,Match,High-band LoRa antenna and feed,"One per radio. Verify band, allowed gain and connector. IPEX-1 on the Heltec. Do not substitute LTE leads.",https://resource.heltec.cn/download/WiFi_LoRa_32_V3/datasheet/HTIT-WB32LA_V3.2.pdf
+G6,1,Provide,USB-C data cable,Program the boat board unplugged from the carrier.,
+J4,1,Verify,GNSS 6-pin JST-GH harness,Keep the supplied cable. Identify by function and confirm logic levels.,
+J5,1,Verify,Short Pi / controller I2C harness,"SDA, SCL, GND. Prove safe power sequencing or fit powered-off bus isolation.",
+B1,1,Borrow,Meter and current-limited bench supply,Use a scope for reset pulses and rail dips. Have an experienced adult supervise.,

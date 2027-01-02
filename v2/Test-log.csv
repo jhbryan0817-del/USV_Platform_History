@@ -1,0 +1,19 @@
+ID,Check,Status,Expected result,Actual reading,Date,Reviewer
+V00,Static CAD,Pass,0 interferences above 0.0001 cubic mm in the scoped check,546 exact comparisons and no errors,2027-01-02,CAD
+V01,Insertion and print geometry,Pass,No stern intrusion at sampled heights and closed meshes,12 lifts per base and four closed STL files,2027-01-02,CAD
+V02,Diagnostic build,Pass,Compile for heltec_wifi_lora_32_V3,Espressif ESP32 3.3.11 build succeeded,2027-01-02,Compile only
+V03,Physical seats,Pending,No force or rocking. Check screw depth and retention with dummy pack,,,
+V04,Hardware identity,Pending,Record pack chemistry and full voltage plus MG90S and motor ratings,,,
+V05,Fuses and cutoff,Pending,Adult signoff for DC ratings and wire sizes before power,,,
+V06,Unloaded F2 F3 F4,Pending,Record three separate voltages from 4.8 to 5.2 V,,,
+V07,F3 GPS and UART,Pending,GPS plug 4.7 to 5.2 V and checksum-valid data,,,
+V08,F4 Pi and modem,Pending,USB enumeration and spring contact below limit with no undervoltage,,,
+V09,Pi to Heltec,Pending,No backfeed in either direction. Counter advances and recent flag responds,,,
+V10,Driver reset,Pending,Monitor two PWM and both enable pins at power-on and reset with F1 out,,,
+V11,MG90S supervision,Pending,Verify safe limited travel and record loaded current and minimum voltage,,,
+V12,Network tests,Pending,Independent LTE and local hotspot access with latency and throughput recorded,,,
+V13,LoRa approval,Pending,Confirm both radios and local authorization before transmission,,,
+V14,LoRa test,Pending,Measure loss and latency without the Pi. Test link timeout,,,
+V15,Combined load,Pending,No excessive temperature or rail dips. Verify actual outdoor GNSS fix and accuracy,,,
+V16,Motion interlocks,Pending,Independent cutoff and stale-command stop proven. Explicit rearm only,,,
+V17,Water protection,Pending,Unpowered leak and recovery tests before any tethered trial,,,
